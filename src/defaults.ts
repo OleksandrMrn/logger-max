@@ -1,0 +1,181 @@
+import { StyleObject, LogTypesMap } from "./types";
+
+export const BASE_STYLES = {
+  REGULAR: {
+    fontSize: "12px",
+  },
+  BOLD: {
+    fontSize: "12px",
+    fontWeight: "bold",
+  },
+  LARGE_BOLD: {
+    fontSize: "14px",
+    fontWeight: "bold",
+  },
+  PADDING: {
+    padding: "2px 4px",
+  },
+  LARGE_PADDING: {
+    padding: "3px 6px",
+  },
+  ROUNDED: {
+    borderRadius: "3px",
+  },
+} as const;
+
+export const DEFAULT_LOG_TYPES: LogTypesMap = {
+  LOG: {
+    name: "log",
+    emoji: "\u{1f4dd}",
+    consoleMethod: "log",
+    styles: {
+      color: "#2E4057",
+      ...BASE_STYLES.REGULAR,
+    },
+    showInProduction: false,
+    label: "LOG",
+  },
+  WARN: {
+    name: "warn",
+    emoji: "\u26a0\ufe0f",
+    consoleMethod: "warn",
+    styles: {
+      color: "#cf8704",
+      backgroundColor: "#FFF3E0",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: false,
+    label: "WARN",
+  },
+  INFO: {
+    name: "info",
+    emoji: "\u2139\ufe0f",
+    consoleMethod: "log",
+    styles: {
+      color: "#0066cc",
+      backgroundColor: "#e6f3ff",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: false,
+    label: "INFO",
+  },
+  INFO_WARN: {
+    name: "warnInfo",
+    emoji: "\u2139\ufe0f",
+    consoleMethod: "warn",
+    styles: {
+      color: "#b87802",
+      backgroundColor: "#FFF3E0",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: false,
+    label: "WARN",
+  },
+  SPECIAL_INFO: {
+    name: "specialInfo",
+    emoji: "\u{1f50d}",
+    consoleMethod: "log",
+    styles: {
+      color: "rgb(12,137,12)",
+      backgroundColor: "#F0FFF0",
+      border: "1px solid #32CD32",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: false,
+    label: "INFO",
+  },
+  AB_TEST: {
+    name: "abTest",
+    emoji: "\u{1f3af}",
+    consoleMethod: "log",
+    styles: {
+      color: "#038f1a",
+      backgroundColor: "#e6f3ff",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: true,
+    label: "AB",
+  },
+  EVENT: {
+    name: "event",
+    emoji: "",
+    consoleMethod: "log",
+    styles: {
+      color: "#054741",
+      backgroundColor: "inherit",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: false,
+    label: "EVENT",
+    prefixGenerator: (provider: string) => `[EVENT:${provider}]`,
+  },
+  DEV_MODE: {
+    name: "devMode",
+    emoji: "\u{1f6a7}",
+    consoleMethod: "log",
+    styles: {
+      color: "#D32F2F",
+      backgroundColor: "#FFEBEE",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: false,
+    label: "DEV",
+  },
+  ERROR: {
+    name: "error",
+    emoji: "\u274c",
+    consoleMethod: "error",
+    styles: {
+      color: "#D32F2F",
+      backgroundColor: "#FFEBEE",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: true,
+    label: "ERROR",
+  },
+  CRITICAL: {
+    name: "critical",
+    emoji: "\u{1f6a8}",
+    consoleMethod: "error",
+    styles: {
+      color: "white",
+      backgroundColor: "#D32F2F",
+      ...BASE_STYLES.LARGE_BOLD,
+      ...BASE_STYLES.LARGE_PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: true,
+    label: "CRITICAL",
+    prefix: "[CRITICAL]",
+  },
+  DEBUG: {
+    name: "debug",
+    emoji: "\u{1f41b}",
+    consoleMethod: "log",
+    styles: {
+      color: "#7B1FA2",
+      backgroundColor: "#F3E5F5",
+      ...BASE_STYLES.BOLD,
+      ...BASE_STYLES.PADDING,
+      ...BASE_STYLES.ROUNDED,
+    },
+    showInProduction: false,
+    label: "DEBUG",
+  },
+};

@@ -1,0 +1,6 @@
+src/
+test/
+tsconfig.json
+rollup.config.js
+node_modules/
+.git/
